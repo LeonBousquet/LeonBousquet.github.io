@@ -1,63 +1,105 @@
-<html lang="fr">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv ="content-type" content="text/html; charset=utf-8" />
-  <link href="assets/css/bootstrap_snake.css" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A modern take on the classic Snake game, playable on desktop and mobile.">
+  <meta name="theme-color" content="#00161c">
+  <title>Snake · Léon Bousquet</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Silkscreen&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/snakeStyle.css">
-  <title>Snake Game</title>
 </head>
 <body>
-  <div class="main">
-    <div class="table table-responsive">
-      <table>
-        <tbody>
-          <tr>
-            <td>
-              <h2>Welcome to the Snake game !</h2>
-              <h4>(Computers only)</h4>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <h4><u>Score</u></h4>
-              <h4 id="score">0</h4>
-            </td>
-            <td>
-              <h4><u>High Score</u></h4>
-              <h4 id="highScore"></h4>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <canvas id='canvas'></canvas>
-            </td>
-            <td>
-              <img id="play" onclick='window.location.reload(false)' src="assets/img/img_snake/start.png">
-              </br>
-              </br>
-              <h4>Choose snake's color : </h4>
-              <br/>
-              <img class="color" id="red" src="assets/img/img_snake/red.png">
-              <img class="color" id="blue" src="assets/img/img_snake/blue.png">
-              <img class="color" id="green" src="assets/img/img_snake/green.png">
-              <br/>
-              <br/>
-              <h4>Party Time !</h4>
-              <img id="partyTime" src="assets/img/img_snake/fete.png">
-              <audio id="music" src="" loop autoplay> </audio>
-              <br/>
-              <br/>
-              <h4>Play/Pause : </h4>
-              <img id="spacebar" src="assets/img/img_snake/space.png">
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+  <div class="app">
+    <header class="topbar">
+      <a class="back" href="index.html">← Portfolio</a>
+      <h1 class="logo">Snake</h1>
+      <button id="muteBtn" class="icon-btn" type="button" aria-pressed="false" title="Sound (M)">
+        <span class="sr-only">Toggle sound</span>
+        <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+
+    <main class="layout">
+      <section class="game" aria-label="Game">
+        <div class="hud">
+          <div class="stat"><span class="label">Score</span><span id="score" class="value">0</span></div>
+          <div class="stat"><span class="label">Length</span><span id="length" class="value">3</span></div>
+          <div class="stat"><span class="label">Best</span><span id="best" class="value">0</span></div>
+        </div>
+
+        <div class="board" id="board">
+          <canvas id="canvas" role="img" aria-label="Snake game board"></canvas>
+          <div class="overlay" id="overlay" aria-live="polite">
+            <span class="badge is-hidden" id="overlayBadge">New record!</span>
+            <h2 id="overlayTitle">Snake</h2>
+            <p id="overlayText"></p>
+            <button id="playBtn" class="btn-primary" type="button">Play</button>
+            <p class="hint" id="overlayHint"></p>
+          </div>
+          <button id="pauseBtn" class="pause-btn is-hidden" type="button" aria-label="Pause">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          </button>
+        </div>
+
+        <div class="dpad" id="dpad" aria-label="Direction pad">
+          <button type="button" data-dir="up" aria-label="Up">▲</button>
+          <button type="button" data-dir="left" aria-label="Left">◀</button>
+          <button type="button" data-dir="right" aria-label="Right">▶</button>
+          <button type="button" data-dir="down" aria-label="Down">▼</button>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <fieldset class="card" id="modeSet">
+          <legend class="label">Mode</legend>
+          <div class="seg">
+            <input type="radio" name="mode" id="mode-classic" value="classic"><label for="mode-classic">Classic</label>
+            <input type="radio" name="mode" id="mode-wrap" value="wrap"><label for="mode-wrap">No walls</label>
+            <input type="radio" name="mode" id="mode-maze" value="maze"><label for="mode-maze">Maze</label>
+          </div>
+          <p class="desc" id="modeDesc"></p>
+        </fieldset>
+
+        <fieldset class="card" id="speedSet">
+          <legend class="label">Speed</legend>
+          <div class="seg">
+            <input type="radio" name="speed" id="speed-slow" value="slow"><label for="speed-slow">Slow</label>
+            <input type="radio" name="speed" id="speed-normal" value="normal"><label for="speed-normal">Normal</label>
+            <input type="radio" name="speed" id="speed-fast" value="fast"><label for="speed-fast">Fast</label>
+          </div>
+          <p class="desc">Faster = more points per apple. The snake speeds up as it grows.</p>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend class="label">Skin</legend>
+          <div class="skins">
+            <input type="radio" name="skin" id="skin-green" value="green"><label for="skin-green" class="swatch" style="--c1:#b5f26b;--c2:#2e8b3a"><span class="sr-only">Green</span></label>
+            <input type="radio" name="skin" id="skin-red" value="red"><label for="skin-red" class="swatch" style="--c1:#ff8a7a;--c2:#a31d1d"><span class="sr-only">Red</span></label>
+            <input type="radio" name="skin" id="skin-blue" value="blue"><label for="skin-blue" class="swatch" style="--c1:#8fd0ff;--c2:#1f4fbf"><span class="sr-only">Blue</span></label>
+            <input type="radio" name="skin" id="skin-party" value="party"><label for="skin-party" class="swatch party" title="Party time! (with music)"><span class="sr-only">Party time</span></label>
+          </div>
+          <p class="desc">Party time comes with music 🎉</p>
+        </fieldset>
+
+        <div class="card keys">
+          <span class="label">Controls</span>
+          <ul>
+            <li><span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> / <kbd>WASD</kbd></span>Move</li>
+            <li><span><kbd>Space</kbd></span>Start / pause</li>
+            <li><span><kbd>P</kbd> <kbd>Esc</kbd></span>Pause</li>
+            <li><span><kbd>M</kbd></span>Sound</li>
+          </ul>
+          <p class="desc">Golden stars appear every 5 apples: grab them before they fade!</p>
+        </div>
+      </aside>
+    </main>
   </div>
-  <script src='assets/js/snake.js'></script>
-  <script>
-  const app = new Controller(new Model(),new View());
-  </script>
+
+  <script src="assets/js/snake.js"></script>
 </body>
 </html>
