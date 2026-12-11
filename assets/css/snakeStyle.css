@@ -77,8 +77,13 @@ button { font: inherit; color: inherit; }
   text-shadow: 0 0 22px rgba(143, 220, 74, .35);
 }
 
-.icon-btn {
+.top-actions {
   justify-self: end;
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
   width: 42px; height: 42px;
   display: grid; place-items: center;
   border-radius: 12px;
@@ -86,6 +91,7 @@ button { font: inherit; color: inherit; }
   background: var(--panel);
   cursor: pointer;
 }
+.icon-btn .lang-code { font-size: 13px; font-weight: 700; letter-spacing: .06em; }
 .icon-btn svg { width: 22px; height: 22px; fill: currentColor; }
 .icon-btn .icon-off { display: none; }
 .icon-btn[aria-pressed="true"] .icon-on { display: none; }

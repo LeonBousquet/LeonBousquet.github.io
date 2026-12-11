@@ -12,16 +12,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Silkscreen&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/snakeStyle.css">
 </head>
-<body>
+<body data-page="snake">
   <div class="app">
     <header class="topbar">
       <a class="back" href="index.html">← Portfolio</a>
       <h1 class="logo">Snake</h1>
+      <div class="top-actions">
+      <button class="icon-btn lang-toggle" type="button"><span class="lang-code">FR</span></button>
       <button id="muteBtn" class="icon-btn" type="button" aria-pressed="false" title="Sound (M)">
         <span class="sr-only">Toggle sound</span>
         <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
+      </div>
     </header>
 
     <main class="layout">
@@ -100,6 +103,7 @@
     </main>
   </div>
 
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/snake.js"></script>
 </body>
 </html>

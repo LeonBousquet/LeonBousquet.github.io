@@ -8,6 +8,8 @@
  *  - Controller : boucle de jeu, entrées clavier / tactiles, réglages
  * ===================================================================== */
 
+const { t } = window.I18N;
+
 const COLS = 20;
 const ROWS = 20;
 
@@ -364,7 +366,7 @@ class View {
       const input = document.querySelector(`input[name="${name}"][value="${value}"]`);
       if (input) input.checked = true;
     }
-    this.modeDesc.textContent = MODES[settings.mode].desc;
+    this.modeDesc.textContent = t(MODES[settings.mode].desc);
   }
 
   setMuted(muted) {
@@ -849,11 +851,15 @@ class Controller {
     if (this.state !== 'running') return;
     this.state = 'paused';
     this.sound.stopMusic();
+    this.showPaused();
+  }
+
+  showPaused() {
     this.view.showOverlay({
-      title: 'Paused',
-      text: `Score <strong>${this.model.score}</strong>`,
-      button: 'Resume',
-      hint: this.view.isTouch ? '' : 'Press Space to resume',
+      title: t('Paused'),
+      text: `${t('Score')} <strong>${this.model.score}</strong>`,
+      button: t('Resume'),
+      hint: this.view.isTouch ? '' : t('Press Space to resume'),
     });
   }
 
@@ -867,25 +873,29 @@ class Controller {
   }
 
   end(result) {
-    const model = this.model;
     this.state = 'over';
     this.endedAt = performance.now();
     this.acc = 0;
     this.sound.stopMusic(true);
     this.view.lockSettings(false);
 
-    const won = result === 'won';
-    this.view.showOverlay({
-      title: won ? 'You win!' : 'Game over',
-      text: `Score <strong>${model.score}</strong> · Best <strong>${model.best}</strong><br>Length ${model.snake.length}`,
-      button: 'Play again',
-      hint: this.view.isTouch ? '' : 'Press Space to play again',
-      badge: model.newRecord,
-    });
+    this.result = result;
+    this.showEnd();
     // focus différé pour éviter qu'une touche encore enfoncée ne relance la partie
     setTimeout(() => {
       if (this.state === 'over') this.view.playBtn.focus({ preventScroll: true });
     }, RESTART_GUARD_MS);
+  }
+
+  showEnd() {
+    const model = this.model;
+    this.view.showOverlay({
+      title: this.result === 'won' ? t('You win!') : t('Game over'),
+      text: `${t('Score')} <strong>${model.score}</strong> · ${t('Best')} <strong>${model.best}</strong><br>${t('Length')} ${model.snake.length}`,
+      button: t('Play again'),
+      hint: this.view.isTouch ? '' : t('Press Space to play again'),
+      badge: model.newRecord,
+    });
   }
 
   showReady() {
@@ -894,10 +904,18 @@ class Controller {
     this.view.lockSettings(false);
     this.view.showOverlay({
       title: 'Snake',
-      text: 'Eat the apples, grow longer, and don’t bite your own tail.',
-      button: 'Play',
-      hint: this.view.isTouch ? 'Swipe on the board or use the pad' : 'Press Space or an arrow key to start',
+      text: t('Eat the apples, grow longer, and don’t bite your own tail.'),
+      button: t('Play'),
+      hint: this.view.isTouch ? t('Swipe on the board or use the pad') : t('Press Space or an arrow key to start'),
     });
+  }
+
+  // réaffiche les textes générés en JS dans la nouvelle langue
+  refreshLanguage() {
+    this.view.syncSettings(this.model.settings);
+    if (this.state === 'ready') this.showReady();
+    else if (this.state === 'paused') this.showPaused();
+    else if (this.state === 'over') this.showEnd();
   }
 
   primaryAction() {
@@ -986,6 +1004,8 @@ class Controller {
     document.querySelectorAll('.panel input[type="radio"]').forEach((input) => {
       input.addEventListener('change', () => this.changeSetting(input.name, input.value));
     });
+
+    document.addEventListener('langchange', () => this.refreshLanguage());
 
     // pause automatique quand on quitte l'onglet ou la fenêtre
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.pause(); });
