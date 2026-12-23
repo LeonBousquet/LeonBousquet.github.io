@@ -1,160 +1,155 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pac the Man X sur Mac récent</title>
-<meta name="search" content="Guide en français, en trois étapes, pour faire fonctionner le jeu Pac the Man X sur un Mac récent à puce Apple Silicon (M1, M2, M3, M4). La page donne un lien de téléchargement et explique à une personne non technique comment ouvrir le Terminal et quelle commande unique copier-coller, avec un bouton Copier et une foire aux questions. Tutoriel d'installation, mode d'emploi, dépannage.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  /* Plan : une notice de montage. Colonne étroite alignée à gauche, trois grands numéros, un seul bouton jaune. */
-  --paper:#f1f3f8; --card:#ffffff; --ink:#141a2e; --muted:#586079; --line:#d6dbe7; --accent:#f5b700; --accent-ink:#1c1600;
-  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;
-  --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0e1221;--card:#171c30;--ink:#eef0f8;--muted:#a2a9c0;--line:#2a3152;--accent:#ffc933;--accent-ink:#1c1600;color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#0e1221;--card:#171c30;--ink:#eef0f8;--muted:#a2a9c0;--line:#2a3152;--accent:#ffc933;--accent-ink:#1c1600;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
-main{max-width:720px;margin:0 auto;padding:48px 20px 72px;display:flex;flex-direction:column;gap:40px}
-h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
-p{margin:0}
-kbd{font-family:var(--mono);font-size:.82em;background:var(--card);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;white-space:nowrap}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pac the Man X sur Mac récent</title>
+  <meta name="search" content="Guide en français, en trois étapes, pour faire fonctionner le jeu Pac the Man X sur un Mac récent, à puce Apple Silicon (M1 à M4) ou Intel sous macOS 10.15 et plus. La page donne un lien de téléchargement et explique à une personne non technique comment ouvrir le Terminal et quelle commande unique copier-coller, avec un bouton Copier et une foire aux questions. Tutoriel d'installation, mode d'emploi, dépannage.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      /* Plan : une notice de montage. Colonne étroite alignée à gauche, trois grands numéros, un seul bouton jaune. */
+      --paper:#f1f3f8; --card:#ffffff; --ink:#141a2e; --muted:#586079; --line:#d6dbe7; --accent:#f5b700; --accent-ink:#1c1600;
+      --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;
+      --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+      --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+    }
+    @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0e1221;--card:#171c30;--ink:#eef0f8;--muted:#a2a9c0;--line:#2a3152;--accent:#ffc933;--accent-ink:#1c1600;color-scheme:dark}}
+    :root[data-theme="dark"]{--paper:#0e1221;--card:#171c30;--ink:#eef0f8;--muted:#a2a9c0;--line:#2a3152;--accent:#ffc933;--accent-ink:#1c1600;color-scheme:dark}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+    main{max-width:720px;margin:0 auto;padding:48px 20px 72px;display:flex;flex-direction:column;gap:40px}
+    h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+    p{margin:0}
+    kbd{font-family:var(--mono);font-size:.82em;background:var(--card);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;white-space:nowrap}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  </style>
 </head>
 <body>
 <main>
 
-<style>
-.hero{display:flex;flex-direction:column;gap:18px}
-.hero h1{font-size:clamp(38px,8vw,64px);font-weight:800;line-height:1;letter-spacing:-.02em}
-.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--accent) 62%)}
-.hero .lead{font-size:20px;color:var(--muted);max-width:34em}
-.facts{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
-.facts li{border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:15px;font-weight:500;background:var(--card)}
-</style>
-<header class="hero">
-  <h1>Pac the Man X sur un <em>Mac récent</em></h1>
-  <p class="lead">Le jeu ne démarre plus sur les Mac à puce Apple Silicon (M1, M2, M3, M4, M5, M6, ...). Voici comment le relancer, sans connaissance technique.</p>
-</header>
+  <style>
+    .hero{display:flex;flex-direction:column;gap:18px}
+    .hero h1{font-size:clamp(38px,8vw,64px);font-weight:800;line-height:1;letter-spacing:-.02em}
+    .hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--accent) 62%)}
+    .hero .lead{font-size:20px;color:var(--muted);max-width:34em}
+    .facts{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+    .facts li{border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:15px;font-weight:500;background:var(--card)}
+  </style>
+  <header class="hero">
+    <h1>Pac the Man X sur un <em>Mac récent</em></h1>
+    <p class="lead">Le jeu ne démarre plus sur les Mac récents, qu'ils aient une puce Apple Silicon (M1 à M6) ou Intel avec macOS 10.15 ou plus. Voici comment le lancer de nouveau, sans connaissance technique.</p>
+  </header>
 
-<style>
-.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;grid-template-columns:64px 1fr;gap:6px 18px}
-.step .n{font-family:var(--display);font-weight:800;font-size:64px;line-height:.9;color:var(--accent);grid-row:span 3}
-.step h2{font-size:24px;font-weight:600;align-self:end}
-.step p{color:var(--muted)}
-.step p strong{color:var(--ink);font-weight:600}
-.step .do{grid-column:2;display:flex;flex-direction:column;gap:10px;margin-top:8px}
-.copy{font-family:var(--display);font-weight:600;font-size:19px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:14px 22px;cursor:pointer;align-self:flex-start;transition:transform .12s}
-.copy:hover{transform:translateY(-2px)}
-.dl{font-family:var(--display);font-weight:600;font-size:17px;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:10px 18px;text-decoration:none;align-self:flex-start}
-.dl:hover{background:var(--ink);color:var(--paper)}
-.copy:active{transform:translateY(0)}
-#copied{font-weight:600;color:var(--ink);min-height:1.5em}
-@media (max-width:480px){.step{grid-template-columns:1fr}.step .n{grid-row:auto;font-size:48px}.step .do{grid-column:1}}
-</style>
-<ol class="steps">
-  <li class="step">
-    <span class="n" aria-hidden="true">1</span>
-    <h2>Télécharge le jeu</h2>
-    <p>Récupère <strong>Pac the Man X 1.5.1</strong>, puis ouvre le fichier téléchargé. L'application doit se trouver dans ton dossier <strong>Téléchargements</strong>. Si tu l'as déjà, passe à l'étape 2.</p>
-    <div class="do"><a class="dl" href="https://www.macintoshrepository.org/download.php?id=35438">Télécharger Pac the Man X 1.5.1</a></div>
-  </li>
-  <li class="step">
-    <span class="n" aria-hidden="true">2</span>
-    <h2>Ouvre le Terminal</h2>
-    <p>Appuie sur <kbd>⌘ Commande</kbd> + <kbd>Espace</kbd>, tape <strong>Terminal</strong>, puis appuie sur <kbd>Entrée</kbd>. Une fenêtre avec du texte s'ouvre : c'est normal.</p>
-  </li>
-  <li class="step">
-    <span class="n" aria-hidden="true">3</span>
-    <h2>Copie, colle, valide</h2>
-    <p>Clique sur le bouton, puis dans le Terminal appuie sur <kbd>⌘ Commande</kbd> + <kbd>V</kbd> et sur <kbd>Entrée</kbd>. Le jeu se lance tout seul à la fin, en plein écran.</p>
-    <div class="do">
-      <button class="copy" id="copy" type="button">Copier la commande</button>
-      <span id="copied" role="status" aria-live="polite"></span>
-    </div>
-  </li>
-</ol>
+  <style>
+    .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+    .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;grid-template-columns:64px 1fr;gap:6px 18px}
+    .step .n{font-family:var(--display);font-weight:800;font-size:64px;line-height:.9;color:var(--accent);grid-row:span 3}
+    .step h2{font-size:24px;font-weight:600;align-self:end}
+    .step p{color:var(--muted)}
+    .step p strong{color:var(--ink);font-weight:600}
+    .step .do{grid-column:2;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+    .copy{font-family:var(--display);font-weight:600;font-size:19px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:14px 22px;cursor:pointer;align-self:flex-start;transition:transform .12s}
+    .copy:hover{transform:translateY(-2px)}
+    .dl{font-family:var(--display);font-weight:600;font-size:17px;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:10px 18px;text-decoration:none;align-self:flex-start}
+    .dl:hover{background:var(--ink);color:var(--paper)}
+    .copy:active{transform:translateY(0)}
+    #copied{font-weight:600;color:var(--ink);min-height:1.5em}
+    @media (max-width:480px){.step{grid-template-columns:1fr}.step .n{grid-row:auto;font-size:48px}.step .do{grid-column:1}}
+  </style>
+  <ol class="steps">
+    <li class="step">
+      <span class="n" aria-hidden="true">1</span>
+      <h2>Télécharge le jeu</h2>
+      <p>Récupère <strong>Pac the Man X 1.5.1</strong>, puis ouvre le fichier téléchargé. L'application doit se trouver dans ton dossier <strong>Téléchargements</strong>. Si tu l'as déjà, passe à l'étape 2.</p>
+      <div class="do"><a class="dl" href="https://www.macintoshrepository.org/download.php?id=35438">Télécharger Pac the Man X 1.5.1</a></div>
+    </li>
+    <li class="step">
+      <span class="n" aria-hidden="true">2</span>
+      <h2>Ouvre le Terminal</h2>
+      <p>Appuie sur <kbd>⌘ Commande</kbd> + <kbd>Espace</kbd>, tape <strong>Terminal</strong>, puis appuie sur <kbd>Entrée</kbd>. Une fenêtre avec du texte s'ouvre : c'est normal.</p>
+    </li>
+    <li class="step">
+      <span class="n" aria-hidden="true">3</span>
+      <h2>Copie, colle, valide</h2>
+      <p>Clique sur le bouton, puis dans le Terminal appuie sur <kbd>⌘ Commande</kbd> + <kbd>V</kbd> et sur <kbd>Entrée</kbd>. Le jeu se lance tout seul à la fin, en plein écran.</p>
+      <div class="do">
+        <button class="copy" id="copy" type="button">Copier la commande</button>
+        <span id="copied" role="status" aria-live="polite"></span>
+      </div>
+    </li>
+  </ol>
 
-<style>
-.note{border-left:4px solid var(--accent);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:6px}
-.note h2{font-size:20px;font-weight:600}
-.note p{color:var(--muted)}
-.note strong{color:var(--ink)}
-</style>
-<section class="note">
-  <h2>Si une fenêtre te propose d'installer des outils</h2>
-  <p>La première fois, le Mac peut demander d'installer les « outils de ligne de commande ». Clique sur <strong>Installer</strong>, attends la fin, puis recolle la même commande dans le Terminal.</p>
-</section>
+  <style>
+    .note{border-left:4px solid var(--accent);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:6px}
+    .note h2{font-size:20px;font-weight:600}
+    .note p{color:var(--muted)}
+    .note strong{color:var(--ink)}
+  </style>
+  <section class="note">
+    <h2>Si une fenêtre te propose d'installer des outils</h2>
+    <p>La première fois, le Mac peut demander d'installer les « outils de ligne de commande ». Clique sur <strong>Installer</strong>, attends la fin, puis recolle la même commande dans le Terminal.</p>
+  </section>
 
-<section class="note">
-  <h2>Pour rejouer plus tard</h2>
-  <p>Ouvre <strong>Jouer à Pac the Man X</strong>, créé dans le dossier Applications de ton dossier personnel. Le Finder te le montre à la fin de l'installation : glisse-le dans le Dock pour l'avoir sous la main.</p>
-</section>
+  <section class="note">
+    <h2>Pour rejouer plus tard</h2>
+    <p>Ouvre <strong>Jouer à Pac the Man X</strong>, créé dans le dossier Applications de ton dossier personnel. Le Finder te le montre à la fin de l'installation : glisse-le dans le Dock pour l'avoir sous la main.</p>
+  </section>
 
-<style>
-.faq{display:flex;flex-direction:column;gap:10px}
-.faq>h2{font-size:28px;font-weight:800;margin-bottom:6px}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 18px}
-summary{font-weight:600;padding:14px 0;cursor:pointer}
-details>div{padding:0 0 16px;color:var(--muted);display:flex;flex-direction:column;gap:10px}
-details ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
-details strong{color:var(--ink)}
-pre{font-family:var(--mono);font-size:12.5px;line-height:1.5;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;max-height:340px;margin:0;color:var(--ink);white-space:pre}
-footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
-</style>
-<section class="faq">
-  <h2>Questions fréquentes</h2>
-  <details>
-    <summary>Pourquoi le jeu ne marche plus ?</summary>
-    <div>
-      <p>Deux choses ont changé sur les Mac depuis 2013. Le jeu utilisait QuickTime pour sa musique, et Apple a retiré cette partie de macOS en 2019. Il comptait aussi sur l'ancien format de disque des Mac pour retrouver ses images dans le bon ordre.</p>
-    </div>
-  </details>
-  <details>
-    <summary>Que fait la commande, exactement ?</summary>
-    <div>
-      <ul>
-        <li>Elle retrouve le jeu sur ton Mac et en fait une <strong>copie</strong>. L'original reste intact.</li>
-        <li>Elle installe Rosetta, l'outil d'Apple qui fait tourner les anciennes applications, s'il manque.</li>
-        <li>Elle ajoute à la copie un petit remplaçant de QuickTime pour la musique.</li>
-        <li>Elle range la copie sur un petit disque virtuel à l'ancien format, dans ton dossier Applications personnel.</li>
-        <li>Elle règle le jeu en plein écran et crée le raccourci <strong>Jouer à Pac the Man X</strong>.</li>
-      </ul>
-      <p>Elle ne demande pas ton mot de passe et n'envoie rien sur Internet, sauf pour télécharger Rosetta ou les outils Apple depuis les serveurs d'Apple.</p>
-    </div>
-  </details>
-  <details>
-    <summary>Ça ne marche pas, que faire ?</summary>
-    <div>
-      <ul>
-        <li><strong>« Jeu introuvable »</strong> : vérifie que l'application est bien dans Téléchargements et qu'elle s'appelle « Pac the Man X ».</li>
-        <li><strong>Quitter le jeu</strong> : appuie sur ⌘ Commande + Q.</li>
-        <li><strong>« Version trop ancienne »</strong> : il faut la version 1.5.1, sortie en 2013.</li>
-        <li><strong>Le Mac refuse d'ouvrir le jeu</strong> : fais un clic droit sur l'application, puis choisis Ouvrir.</li>
-        <li><strong>Autre message</strong> : recolle la commande une seconde fois. Si le message revient, copie le texte du Terminal et montre-le à la personne qui t'a envoyé cette page.</li>
-      </ul>
-    </div>
-  </details>
-  <details id="voir">
-    <summary>Voir la commande complète</summary>
-    <div>
-      <p>Pour les curieux et les prudents : voici tout ce que le bouton copie.</p>
-      <pre id="code" tabindex="0"></pre>
-    </div>
-  </details>
-</section>
-
-<footer>
-  <p>Méthode mise au point sur un MacBook Pro M1. Guide non officiel : Pac the Man X appartient à McSebi Software. Le téléchargement est proposé par Macintosh Repository, un site tiers.</p>
-</footer>
-
+  <style>
+    .faq{display:flex;flex-direction:column;gap:10px}
+    .faq>h2{font-size:28px;font-weight:800;margin-bottom:6px}
+    details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+    summary{font-weight:600;padding:14px 0;cursor:pointer}
+    details>div{padding:0 0 16px;color:var(--muted);display:flex;flex-direction:column;gap:10px}
+    details ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+    details strong{color:var(--ink)}
+    pre{font-family:var(--mono);font-size:12.5px;line-height:1.5;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;max-height:340px;margin:0;color:var(--ink);white-space:pre}
+    footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
+  </style>
+  <section class="faq">
+    <h2>Questions fréquentes</h2>
+    <details>
+      <summary>Pourquoi le jeu ne marche plus ?</summary>
+      <div>
+        <p>Deux choses ont changé sur les Mac depuis 2013. Le jeu utilisait QuickTime pour sa musique, et Apple a retiré cette partie de macOS en 2019. Il comptait aussi sur l'ancien format de disque des Mac pour retrouver ses images dans le bon ordre.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Que fait la commande, exactement ?</summary>
+      <div>
+        <ul>
+          <li>Elle retrouve le jeu sur ton Mac et en fait une <strong>copie</strong>. L'original reste intact.</li>
+          <li>Sur un Mac à puce Apple, elle installe Rosetta, l'outil d'Apple qui fait tourner les anciennes applications, s'il manque. Sur un Mac Intel, cette étape est sautée.</li>
+          <li>Elle ajoute à la copie un petit remplaçant de QuickTime pour la musique.</li>
+          <li>Elle range la copie sur un petit disque virtuel à l'ancien format, dans ton dossier Applications personnel.</li>
+          <li>Elle règle le jeu en plein écran et crée le raccourci <strong>Jouer à Pac the Man X</strong>.</li>
+        </ul>
+        <p>Elle ne demande pas ton mot de passe et n'envoie rien sur Internet, sauf pour télécharger Rosetta ou les outils Apple depuis les serveurs d'Apple.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Ça ne marche pas, que faire ?</summary>
+      <div>
+        <ul>
+          <li><strong>« Jeu introuvable »</strong> : vérifie que l'application est bien dans Téléchargements et qu'elle s'appelle « Pac the Man X ».</li>
+          <li><strong>Quitter le jeu</strong> : appuie sur ⌘ Commande + Q.</li>
+          <li><strong>« Version trop ancienne »</strong> : il faut la version 1.5.1, sortie en 2013.</li>
+          <li><strong>Le Mac refuse d'ouvrir le jeu</strong> : fais un clic droit sur l'application, puis choisis Ouvrir.</li>
+          <li><strong>Autre message</strong> : recolle la commande une seconde fois. Si le message revient, copie le texte du Terminal et montre-le à la personne qui t'a envoyé cette page.</li>
+        </ul>
+      </div>
+    </details>
+    <details id="voir">
+      <summary>Voir la commande complète</summary>
+      <div>
+        <p>Pour les curieux et les prudents : voici tout ce que le bouton copie.</p>
+        <pre id="code" tabindex="0"></pre>
+      </div>
+    </details>
+  </section>
 </main>
 <script type="text/plain" id="cmd">/bin/bash <<'PACX_INSTALL'
 set -euo pipefail
@@ -191,9 +186,19 @@ if ! xcode-select -p >/dev/null 2>&1; then
   say "Une fenêtre vient de s'ouvrir : clique sur « Installer », attends la fin, puis recolle la même commande ici."
   exit 0
 fi
-if ! /usr/bin/arch -x86_64 /usr/bin/true >/dev/null 2>&1; then
-  echo "Installation de Rosetta..."
-  softwareupdate --install-rosetta --agree-to-license
+if [ "$(sysctl -n hw.optional.arm64 2>/dev/null || echo 0)" = "1" ]; then
+  # Mac à puce Apple : le jeu a besoin de Rosetta.
+  if ! /usr/bin/arch -x86_64 /usr/bin/true >/dev/null 2>&1; then
+    echo "Installation de Rosetta..."
+    softwareupdate --install-rosetta --agree-to-license
+  fi
+else
+  # Mac Intel : pas de Rosetta. Avant macOS 10.15, le jeu d'origine marche tel quel.
+  OSV="$(sw_vers -productVersion)"
+  if [ "${OSV%%.*}" = "10" ] && [ "$(echo "$OSV" | cut -d. -f2)" -lt 15 ]; then
+    say "Ton Mac est sous macOS $OSV : le jeu d'origine fonctionne sans cette installation."
+    exit 0
+  fi
 fi
 if ! xcrun lipo "$SRC/Contents/MacOS/Pac the Man X" -verify_arch x86_64 >/dev/null 2>&1; then
   say "Cette version du jeu est trop ancienne. Il faut la version 1.5.1 (2013)."
@@ -317,7 +322,7 @@ typedef struct { long long timeValue; long timeScale; long flags; } QTTime;
 @end
 EOF
 xcrun clang -arch x86_64 -fobjc-arc -dynamiclib \
-  -mmacosx-version-min=11.0 \
+  -mmacosx-version-min=10.15 \
   -framework Foundation -framework AVFoundation -framework CoreMedia \
   -install_name "$NEW" \
   -o "$DST/Contents/Frameworks/QTKitStub.dylib" "$WORK/QTKitStub.m"
@@ -349,26 +354,26 @@ open "$VOL/Pac the Man X M1.app"
 PACX_INSTALL
 </script>
 <script>
-(function(){
-  var cmd=document.getElementById('cmd').textContent.replace(/^\n+/,'');
-  var code=document.getElementById('code'),btn=document.getElementById('copy'),out=document.getElementById('copied');
-  code.textContent=cmd;
-  function showManual(){
-    document.getElementById('voir').open=true;
-    var r=document.createRange();r.selectNodeContents(code);
-    var s=getSelection();s.removeAllRanges();s.addRange(r);
-    code.scrollIntoView({block:'center'});
-    out.textContent='La copie automatique est bloquée ici. Le texte est sélectionné plus bas : appuie sur ⌘ Commande + C.';
-  }
-  btn.addEventListener('click',function(){
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(cmd).then(function(){
-        btn.textContent='Copié ✓';out.textContent='Va dans le Terminal, appuie sur ⌘ Commande + V, puis sur Entrée.';
-        setTimeout(function(){btn.textContent='Copier la commande';},4000);
-      },showManual);
-    }else showManual();
-  });
-})();
+  (function(){
+    var cmd=document.getElementById('cmd').textContent.replace(/^\n+/,'');
+    var code=document.getElementById('code'),btn=document.getElementById('copy'),out=document.getElementById('copied');
+    code.textContent=cmd;
+    function showManual(){
+      document.getElementById('voir').open=true;
+      var r=document.createRange();r.selectNodeContents(code);
+      var s=getSelection();s.removeAllRanges();s.addRange(r);
+      code.scrollIntoView({block:'center'});
+      out.textContent='La copie automatique est bloquée ici. Le texte est sélectionné plus bas : appuie sur ⌘ Commande + C.';
+    }
+    btn.addEventListener('click',function(){
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(cmd).then(function(){
+          btn.textContent='Copié ✓';out.textContent='Va dans le Terminal, appuie sur ⌘ Commande + V, puis sur Entrée.';
+          setTimeout(function(){btn.textContent='Copier la commande';},4000);
+        },showManual);
+      }else showManual();
+    });
+  })();
 </script>
 </body>
 </html>
