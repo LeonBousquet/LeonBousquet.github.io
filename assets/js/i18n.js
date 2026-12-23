@@ -82,7 +82,7 @@
     "Snake Game": "Jeu Snake",
     "JavaScript Game · Canvas, Web Audio, desktop & mobile": "Jeu JavaScript · Canvas, Web Audio, ordinateur et mobile",
     "Pac the Man X on a recent Mac": "Pac the Man X sur un Mac récent",
-    "Guide & script · Run the 2013 game on Apple Silicon": "Guide et script · Relancer le jeu de 2013 sur Apple Silicon",
+    "Guide & script · Run the 2013 game on recent Mac systems": "Guide et script · Relancer le jeu de 2013 sur Mac récents",
     "Screenshot of the guide to run Pac the Man X on a recent Mac": "Capture d'écran du guide pour lancer Pac the Man X sur un Mac récent",
     "Portfolio Details": "Détails du projet",
     "Screenshot of the Snake game: a green snake chasing an apple": "Capture d'écran du jeu Snake : un serpent vert qui poursuit une pomme",
